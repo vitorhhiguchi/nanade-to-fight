@@ -67,15 +67,15 @@ const Countdown = () => {
 }
 
 export default function App() {
-  const [votes, setVotes] = useState({ nanade: 12450, vitor: 8900 })
+  const [votes, setVotes] = useState({ sono: 12450, xina: 8900 })
   const [betAmount, setBetAmount] = useState('')
-  const [selectedFighter, setSelectedFighter] = useState<'nanade' | 'vitor' | null>(null)
+  const [selectedFighter, setSelectedFighter] = useState<'sono' | 'xina' | null>(null)
   const [bets, setBets] = useState([
-    { name: 'Ricardo M.', amount: 2500, fighter: 'Nanade' },
-    { name: 'Thiago S.', amount: 1800, fighter: 'Vitor' },
-    { name: 'Leticia F.', amount: 1500, fighter: 'Nanade' },
-    { name: 'Marcos O.', amount: 1200, fighter: 'Nanade' },
-    { name: 'Ana P.', amount: 1000, fighter: 'Vitor' },
+    { name: 'Ricardo M.', amount: 2500, fighter: 'Sono' },
+    { name: 'Thiago S.', amount: 1800, fighter: 'Xina' },
+    { name: 'Leticia F.', amount: 1500, fighter: 'Sono' },
+    { name: 'Marcos O.', amount: 1200, fighter: 'Sono' },
+    { name: 'Ana P.', amount: 1000, fighter: 'Xina' },
   ])
   const [totalVolume, setTotalVolume] = useState(45200)
   const [showBetFeedback, setShowBetFeedback] = useState(false)
@@ -88,7 +88,7 @@ export default function App() {
     return () => clearInterval(interval)
   }, [])
 
-  const handleVote = (fighter: 'nanade' | 'vitor') => {
+  const handleVote = (fighter: 'sono' | 'xina') => {
     setVotes(prev => ({ ...prev, [fighter]: prev[fighter] + 1 }))
   }
 
@@ -98,7 +98,7 @@ export default function App() {
     const newBet = {
       name: 'Você',
       amount: Number(betAmount),
-      fighter: selectedFighter === 'nanade' ? 'Nanade' : 'Vitor'
+      fighter: selectedFighter === 'sono' ? 'Sono' : 'Xina'
     }
     
     setBets(prev => [newBet, ...prev.slice(0, 4)])
@@ -108,11 +108,11 @@ export default function App() {
     setBetAmount('')
   }
 
-  const nanadePercentage = Math.round((votes.nanade / (votes.nanade + votes.vitor)) * 100)
-  const vitorPercentage = 100 - nanadePercentage
+  const sonoPercentage = Math.round((votes.sono / (votes.sono + votes.xina)) * 100)
+  const xinaPercentage = 100 - sonoPercentage
 
-  const oddsNanade = (totalVolume / (totalVolume * 0.6)).toFixed(2)
-  const oddsVitor = (totalVolume / (totalVolume * 0.4)).toFixed(2)
+  const oddsSono = (totalVolume / (totalVolume * 0.6)).toFixed(2)
+  const oddsXina = (totalVolume / (totalVolume * 0.4)).toFixed(2)
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-brand-blue selection:text-white">
@@ -138,7 +138,7 @@ export default function App() {
             className="text-center mb-12"
           >
             <div className="inline-block px-4 py-1 border border-brand-yellow/30 rounded-full text-[10px] font-bold uppercase tracking-[0.3em] text-brand-yellow mb-4 bg-brand-yellow/5">
-              Evento Principal • Peso Pesado
+              Evento Principal • Peso Médio
             </div>
             <h1 className="text-6xl md:text-9xl font-black italic tracking-tighter mb-2 leading-none">
               NANADE <span className="text-brand-yellow">TO</span> FIGHT
@@ -157,10 +157,10 @@ export default function App() {
               className="flex flex-col items-center group"
             >
               <div className="relative w-64 h-80 md:w-80 md:h-[450px] mb-6 overflow-hidden rounded-2xl border-2 border-brand-blue/30 group-hover:border-brand-blue transition-all duration-500 box-glow-blue">
-                <img src={nanadeImg} alt="Nanade" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
+                <img src={nanadeImg} alt="Sono" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
                 <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
-                  <h3 className="text-2xl font-black italic">NANADE SILVA</h3>
-                  <p className="text-xs font-bold text-brand-blue uppercase">"The Blade"</p>
+                  <h3 className="text-2xl font-black italic">SONO</h3>
+                  <p className="text-xs font-bold text-brand-blue uppercase">"Cachorrão"</p>
                 </div>
               </div>
             </motion.div>
@@ -181,10 +181,10 @@ export default function App() {
               className="flex flex-col items-center group"
             >
               <div className="relative w-64 h-80 md:w-80 md:h-[450px] mb-6 overflow-hidden rounded-2xl border-2 border-brand-yellow/30 group-hover:border-brand-yellow transition-all duration-500 box-glow-yellow">
-                <img src={vitorImg} alt="Vitor" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
+                <img src={vitorImg} alt="Xina" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
                 <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
-                  <h3 className="text-2xl font-black italic">VITOR SANTOS</h3>
-                  <p className="text-xs font-bold text-brand-yellow uppercase">"The Punisher"</p>
+                  <h3 className="text-2xl font-black italic">XINA</h3>
+                  <p className="text-xs font-bold text-brand-yellow uppercase">"China"</p>
                 </div>
               </div>
             </motion.div>
@@ -197,10 +197,10 @@ export default function App() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
-              { icon: Calendar, title: 'Data', val: '30 de Maio, 2026', desc: 'Sábado à noite' },
-              { icon: Clock, title: 'Horário', val: '22:00 BRT', desc: 'Card Principal' },
-              { icon: MapPin, title: 'Local', val: 'Arena Fight', desc: 'São Paulo, SP' },
-              { icon: Info, title: 'Evento', val: 'Main Event', desc: 'Disputa de Cinturão' },
+              { icon: Calendar, title: 'Data', val: '30 de Maio, 2026', desc: 'Quinta-feira à noite' },
+              { icon: Clock, title: 'Horário', val: '19:30 BRT', desc: 'Card Principal' },
+              { icon: MapPin, title: 'Local', val: 'Quadra de Areia - Parque do Povo', desc: 'Bandeirantes, PR' },
+              { icon: Info, title: 'Evento', val: 'Evento Principal', desc: 'Disputa de Cinturão' },
             ].map((item, i) => (
               <motion.div 
                 whileHover={{ y: -5 }}
@@ -227,12 +227,12 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <button 
-              onClick={() => handleVote('nanade')}
+              onClick={() => handleVote('sono')}
               className="group relative p-8 rounded-3xl bg-brand-blue/10 border-2 border-brand-blue/20 hover:border-brand-blue transition-all text-left overflow-hidden"
             >
               <div className="relative z-10">
-                <h3 className="text-2xl font-black italic group-hover:text-brand-blue transition-colors">NANADE</h3>
-                <p className="text-4xl font-black mt-2">{nanadePercentage}%</p>
+                <h3 className="text-2xl font-black italic group-hover:text-brand-blue transition-colors">SONO</h3>
+                <p className="text-4xl font-black mt-2">{sonoPercentage}%</p>
                 <p className="text-xs font-bold uppercase text-brand-blue mt-4 opacity-0 group-hover:opacity-100 transition-all">Votar nele</p>
               </div>
               <div className="absolute right-[-10%] bottom-[-10%] opacity-10 group-hover:opacity-20 transition-all">
@@ -241,12 +241,12 @@ export default function App() {
             </button>
 
             <button 
-              onClick={() => handleVote('vitor')}
+              onClick={() => handleVote('xina')}
               className="group relative p-8 rounded-3xl bg-brand-yellow/5 border-2 border-brand-yellow/10 hover:border-brand-yellow transition-all text-left overflow-hidden"
             >
               <div className="relative z-10">
-                <h3 className="text-2xl font-black italic group-hover:text-brand-yellow transition-colors">VITOR</h3>
-                <p className="text-4xl font-black mt-2">{vitorPercentage}%</p>
+                <h3 className="text-2xl font-black italic group-hover:text-brand-yellow transition-colors">XINA</h3>
+                <p className="text-4xl font-black mt-2">{xinaPercentage}%</p>
                 <p className="text-xs font-bold uppercase text-brand-yellow mt-4 opacity-0 group-hover:opacity-100 transition-all">Votar nele</p>
               </div>
               <div className="absolute right-[-10%] bottom-[-10%] opacity-10 group-hover:opacity-20 transition-all">
@@ -258,12 +258,12 @@ export default function App() {
           <div className="w-full h-4 bg-white/5 rounded-full overflow-hidden flex">
             <motion.div 
               initial={{ width: 0 }}
-              animate={{ width: `${nanadePercentage}%` }}
+              animate={{ width: `${sonoPercentage}%` }}
               className="h-full bg-brand-blue shadow-[0_0_15px_rgba(0,102,255,0.5)]" 
             />
             <motion.div 
               initial={{ width: 0 }}
-              animate={{ width: `${vitorPercentage}%` }}
+              animate={{ width: `${xinaPercentage}%` }}
               className="h-full bg-brand-yellow shadow-[0_0_15px_rgba(255,255,0,0.5)]" 
             />
           </div>
@@ -302,16 +302,16 @@ export default function App() {
               <div className="space-y-4">
                 <div className="flex gap-4">
                   <button 
-                    onClick={() => setSelectedFighter('nanade')}
-                    className={`flex-1 p-4 rounded-xl border-2 transition-all font-bold uppercase tracking-widest text-xs ${selectedFighter === 'nanade' ? 'border-brand-blue bg-brand-blue/20 text-brand-blue' : 'border-white/10 hover:border-white/30 text-white/60'}`}
+                    onClick={() => setSelectedFighter('sono')}
+                    className={`flex-1 p-4 rounded-xl border-2 transition-all font-bold uppercase tracking-widest text-xs ${selectedFighter === 'sono' ? 'border-brand-blue bg-brand-blue/20 text-brand-blue' : 'border-white/10 hover:border-white/30 text-white/60'}`}
                   >
-                    Nanade (x{oddsNanade})
+                    Sono (x{oddsSono})
                   </button>
                   <button 
-                    onClick={() => setSelectedFighter('vitor')}
-                    className={`flex-1 p-4 rounded-xl border-2 transition-all font-bold uppercase tracking-widest text-xs ${selectedFighter === 'vitor' ? 'border-brand-yellow bg-brand-yellow/20 text-brand-yellow' : 'border-white/10 hover:border-white/30 text-white/60'}`}
+                    onClick={() => setSelectedFighter('xina')}
+                    className={`flex-1 p-4 rounded-xl border-2 transition-all font-bold uppercase tracking-widest text-xs ${selectedFighter === 'xina' ? 'border-brand-yellow bg-brand-yellow/20 text-brand-yellow' : 'border-white/10 hover:border-white/30 text-white/60'}`}
                   >
-                    Vitor (x{oddsVitor})
+                    Xina (x{oddsXina})
                   </button>
                 </div>
                 
@@ -334,7 +334,7 @@ export default function App() {
                   >
                     <div className="flex justify-between items-center text-xs font-bold uppercase">
                       <span className="text-green-500">Retorno Possível</span>
-                      <span className="text-green-500 text-lg">R$ {(Number(betAmount) * Number(selectedFighter === 'nanade' ? oddsNanade : oddsVitor)).toLocaleString()}</span>
+                      <span className="text-green-500 text-lg">R$ {(Number(betAmount) * Number(selectedFighter === 'sono' ? oddsSono : oddsXina)).toLocaleString()}</span>
                     </div>
                   </motion.div>
                 )}
@@ -370,7 +370,7 @@ export default function App() {
                         </span>
                         <div>
                           <p className="font-bold text-sm">{bet.name}</p>
-                          <p className={`text-[10px] font-bold uppercase ${bet.fighter === 'Nanade' ? 'text-brand-blue' : 'text-brand-yellow'}`}>{bet.fighter}</p>
+                          <p className={`text-[10px] font-bold uppercase ${bet.fighter === 'Sono' ? 'text-brand-blue' : 'text-brand-yellow'}`}>{bet.fighter}</p>
                         </div>
                       </div>
                       <p className="font-black text-brand-blue">R$ {bet.amount.toLocaleString()}</p>
