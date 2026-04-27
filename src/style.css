@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0066ff;
+  --color-brand-yellow: #ffff00;
+  --color-neon-blue: #00f2ff;
+  --color-neon-yellow: #f4ff00;
+  
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+:root {
+  background-color: #050505;
+  color: #ffffff;
+  font-family: var(--font-body);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glow-blue {
+  text-shadow: 0 0 10px rgba(0, 242, 255, 0.5), 0 0 20px rgba(0, 242, 255, 0.3);
+}
+
+.glow-yellow {
+  text-shadow: 0 0 10px rgba(255, 255, 0, 0.5), 0 0 20px rgba(255, 255, 0, 0.3);
+}
+
+.box-glow-blue {
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+.box-glow-yellow {
+  box-shadow: 0 0 15px rgba(255, 255, 0, 0.2);
+}
+
+@keyframes pulse-neon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-neon {
+  animation: pulse-neon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
